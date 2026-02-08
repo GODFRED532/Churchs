@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Church Management API Test</h1>
+    <button onclick="testAPI()">Test Members API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing API...';
+            
+            try {
+                const response = await fetch('api/members.php');
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <h3>API Response:</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h3>Error:</h3>
+                    <p style="color: red;">${error.message}</p>
+                    <p><strong>Make sure:</strong></p>
+                    <ul>
+                        <li>XAMPP is running (Apache and MySQL)</li>
+                        <li>You're accessing via http://localhost/church/test_api.html</li>
+                        <li>The database exists and has data</li>
+                    </ul>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

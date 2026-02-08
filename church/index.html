@@ -1,0 +1,3589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Church Management System</title>
+    <link rel="stylesheet" href="styles.css?v=101">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-overlay">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="church-logo">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h1 class="login-title">Church Management System</h1>
+                    <p class="login-subtitle">Sign in to access your dashboard</p>
+                </div>
+                <form class="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <p>Welcome to our Church Management System</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Landing Page -->
+    <div id="welcomePage" class="welcome-page" style="display: none;">
+        <div class="welcome-overlay">
+            <div class="welcome-content-top">
+                <h1 class="welcome-title">Welcome to Your Church Management System</h1>
+                <p class="welcome-subtitle">We are thrilled to announce that our comprehensive church management platform is ready to streamline your church operations. Join us on this journey of digital transformation.</p>
+            </div>
+            <div class="welcome-content-bottom">
+                <div class="welcome-actions">
+                    <button class="welcome-btn primary" onclick="enterDashboard()">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Enter Dashboard
+                    </button>
+                    <button class="welcome-btn secondary" onclick="showFeatures()">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </button>
+                </div>
+                <div class="welcome-features">
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-church"></i> Church Management</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="dashboard">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-section="financial">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Financial</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-section="events">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-section="attendance">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-section="members">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span>Members</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-section="reports">
+                    <a href="#" class="nav-link" onclick="showSection('reports')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-section="announcements">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Announcements</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button class="back-btn" onclick="goBackToWelcome()" title="Back to Welcome Page">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <!-- Welcome Header -->
+                <div class="dashboard-welcome" style="margin-bottom: 2rem; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h1 style="margin: 0 0 0.5rem 0; font-size: 2.5rem; font-weight: 700;">Welcome Back!</h1>
+                            <p style="margin: 0; font-size: 1.1rem; opacity: 0.9;">Manage your church operations efficiently</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.9rem; opacity: 0.8;">Today is</div>
+                            <div id="currentDate" style="font-size: 1.2rem; font-weight: 600;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="quick-nav" style="margin-bottom: 2rem; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="margin: 0 0 1rem 0; color: #2c3e50;">Quick Access</h3>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="showReportsMain()" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-chart-line"></i> Analytics & Reports
+                        </button>
+                        <button class="btn btn-outline" onclick="showFinancialMain()" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-dollar-sign"></i> Financial Management
+                        </button>
+                        <button class="btn btn-outline" onclick="showEventsMain()" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-calendar-alt"></i> Events & Services
+                        </button>
+                        <button class="btn btn-outline" onclick="showMembers()" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-users"></i> Members
+                        </button>
+                        <button class="btn btn-outline" onclick="showSection('attendance')" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-user-check"></i> Attendance
+                        </button>
+                        <button class="btn btn-outline" onclick="showSection('announcements')" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-bullhorn"></i> Announcements
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="stats-card">
+                        <div class="stats-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>Total Members</h3>
+                            <p class="stats-number" id="totalMembers">0</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>Total Revenue</h3>
+                            <p class="stats-number" id="totalRevenue">₵0.00</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>Upcoming Events</h3>
+                            <p class="stats-number" id="upcomingEvents">0</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>Active Announcements</h3>
+                            <p class="stats-number" id="activeAnnouncements">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="dashboard-widget">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="recentActivity">
+                            <p class="no-data">No recent activity to display</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-widget">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="showSection('members')">
+                                <i class="fas fa-user-plus"></i>
+                                Add Member
+                            </button>
+                            <button class="action-btn" onclick="showSection('financial')">
+                                <i class="fas fa-plus"></i>
+                                Add Financial Entry
+                            </button>
+                            <button class="action-btn" onclick="showSection('events')">
+                                <i class="fas fa-calendar-plus"></i>
+                                Add Event
+                            </button>
+                            <button class="action-btn" onclick="showSection('announcements'); setTimeout(() => showAddAnnouncementModal(), 100);">
+                                <i class="fas fa-bullhorn"></i>
+                                Add Announcement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Financial Section -->
+            <section id="financial" class="content-section">
+                <div class="financial-header">
+                    <div class="financial-title">
+                        <h2>Financial Management</h2>
+                        <p class="financial-subtitle">Manage church finances and donations</p>
+                    </div>
+                    <div class="financial-actions">
+                        <button class="btn btn-orange" onclick="printFinancialOverview()">
+                            <i class="fas fa-print"></i> Print Financial Report
+                        </button>
+                    </div>
+                    <div class="financial-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>System Administrator</span>
+                    </div>
+                </div>
+
+                <!-- Financial Collection Cards -->
+                <div class="financial-cards">
+                    <div class="financial-card" onclick="showFinancialType('tithe')">
+                        <div class="card-icon">
+                            <i class="fas fa-hands-praying"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Tithe Collection</h3>
+                            <p>Manage tithe collections and totals</p>
+                            <div class="card-amount" id="titheAmount">₵0.00</div>
+                            <div class="card-period">THIS MONTH</div>
+                        </div>
+                    </div>
+
+                    <div class="financial-card" onclick="showFinancialType('offering')">
+                        <div class="card-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Offering Collection</h3>
+                            <p>Manage offering collections and totals</p>
+                            <div class="card-amount" id="offeringAmount">₵0.00</div>
+                            <div class="card-period">THIS MONTH</div>
+                        </div>
+                    </div>
+
+                    <div class="financial-card" onclick="showFinancialType('dues')">
+                        <div class="card-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Dues Collection</h3>
+                            <p>Manage member dues payments</p>
+                            <div class="card-amount" id="duesAmount">₵0.00</div>
+                            <div class="card-period">THIS MONTH</div>
+                        </div>
+                    </div>
+
+                    <div class="financial-card" onclick="showFinancialType('special')">
+                        <div class="card-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Special Giving</h3>
+                            <p>Manage special donations and gifts</p>
+                            <div class="card-amount" id="specialAmount">₵0.00</div>
+                            <div class="card-period">THIS MONTH</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Financial Summary -->
+                <div class="financial-summary">
+                    <h3>Monthly Financial Summary</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <span class="summary-label">TOTAL TITHE</span>
+                            <span class="summary-value">₵0</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">TOTAL OFFERING</span>
+                            <span class="summary-value">₵0</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">TOTAL DUES</span>
+                            <span class="summary-value">₵0</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">TOTAL SPECIAL GIVING</span>
+                            <span class="summary-value">₵0</span>
+                        </div>
+                        <div class="summary-card grand-total">
+                            <span class="summary-label">GRAND TOTAL</span>
+                            <span class="summary-value">₵0</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Events & Services Management Section -->
+            <section id="events" class="content-section">
+                <div class="events-header">
+                    <div class="events-title">
+                        <h2>Events & Services Management</h2>
+                        <p class="events-subtitle">Manage church events and services</p>
+                    </div>
+                    <div class="events-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <!-- Event Category Cards -->
+                <div class="event-cards-container">
+                    <div class="event-card" onclick="showEventType('regular')">
+                        <div class="event-card-icon">
+                            <i class="fas fa-pray"></i>
+                        </div>
+                        <div class="event-card-content">
+                            <h3>Regular Services</h3>
+                            <p>Manage regular church services and worship</p>
+                            <div class="event-card-metric">
+                                <span class="event-number" id="regularServicesCount">0</span>
+                                <span class="event-label">Active Services</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card" onclick="showEventType('special')">
+                        <div class="event-card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="event-card-content">
+                            <h3>Special Events</h3>
+                            <p>Manage special occasions and celebrations</p>
+                            <div class="event-card-metric">
+                                <span class="event-number" id="specialEventsCount">0</span>
+                                <span class="event-label">Planned Events</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card" onclick="showEventType('ministry')">
+                        <div class="event-card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="event-card-content">
+                            <h3>Ministry Events</h3>
+                            <p>Manage ministry-specific activities and programs</p>
+                            <div class="event-card-metric">
+                                <span class="event-number" id="ministryEventsCount">0</span>
+                                <span class="event-label">Upcoming Events</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card" onclick="showEventType('community')">
+                        <div class="event-card-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="event-card-content">
+                            <h3>Community Events</h3>
+                            <p>Manage community outreach and engagement</p>
+                            <div class="event-card-metric">
+                                <span class="event-number" id="communityEventsCount">0</span>
+                                <span class="event-label">Active Events</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events Summary -->
+                <div class="events-summary">
+                    <h3>Upcoming Events Summary</h3>
+                    <div class="events-summary-cards">
+                        <div class="events-summary-card">
+                            <div class="events-summary-number" id="thisWeekEvents">0</div>
+                            <div class="events-summary-label">This Week</div>
+                        </div>
+                        <div class="events-summary-card">
+                            <div class="events-summary-number" id="thisMonthEvents">0</div>
+                            <div class="events-summary-label">This Month</div>
+                        </div>
+                        <div class="events-summary-card">
+                            <div class="events-summary-number" id="totalAttendance">0</div>
+                            <div class="events-summary-label">Total Attendance</div>
+                        </div>
+                        <div class="events-summary-card active-events">
+                            <div class="events-summary-number" id="activeEvents">0</div>
+                            <div class="events-summary-label">Active Events</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Regular Services Section -->
+            <section id="regular-services" class="content-section">
+                <div class="tithe-header">
+                    <div class="tithe-title">
+                        <h2>Events & Services Management</h2>
+                        <p class="tithe-subtitle">Manage church events and services</p>
+                    </div>
+                    <div class="tithe-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <div class="tithe-navigation">
+                    <button class="btn btn-gray back-btn" onclick="showEventsMain()">
+                        <i class="fas fa-arrow-left"></i> Back to Events
+                    </button>
+                    <div class="tithe-page-title">
+                        <i class="fas fa-pray"></i>
+                        <h3>Regular Services</h3>
+                    </div>
+                </div>
+
+                <div class="tithe-description">
+                    <h3>Regular Services</h3>
+                    <p>Manage and track regular church services and worship sessions</p>
+                </div>
+
+                <div class="tithe-filters">
+                    <div class="filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="regularSearchInput" placeholder="Search by service name or location..." onkeyup="filterRegularData()">
+                        </div>
+                        <div class="date-filters">
+                            <div class="date-input-group">
+                                <label for="regularDateFrom">From:</label>
+                                <input type="date" id="regularDateFrom" onchange="filterRegularData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="regularDateTo">To:</label>
+                                <input type="date" id="regularDateTo" onchange="filterRegularData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="regularStatusFilter">Status:</label>
+                                <select id="regularStatusFilter" onchange="filterRegularData()">
+                                    <option value="">All Status</option>
+                                    <option value="planned">Planned</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-gray btn-sm" onclick="clearRegularFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tithe-actions">
+                    <button class="btn btn-orange" id="addRegularBtn" onclick="showAddRegularModal()">
+                        <i class="fas fa-plus"></i> Add Service
+                    </button>
+                    <button class="btn btn-green" id="confirmSelectedBtn" onclick="confirmSelectedServices()" style="display: none;">
+                        <i class="fas fa-check"></i> Confirm Selected
+                    </button>
+                    <button class="btn btn-blue" id="completeSelectedBtn" onclick="completeSelectedServices()" style="display: none;">
+                        <i class="fas fa-check-circle"></i> Mark Complete
+                    </button>
+                    <button class="btn btn-gray" id="exportRegularBtn" onclick="exportRegularData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tithe-table-container">
+                    <table class="tithe-table" id="regularTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllRegular" onchange="toggleAllRegularSelection()"></th>
+                                <th>Service Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Quick Actions</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regularTableBody">
+                            <tr>
+                                <td colspan="8" class="no-data">Loading regular services...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tithe-summary">
+                    <span class="summary-label">Total Active Services:</span>
+                    <span class="summary-amount" id="regularActiveCount">0</span>
+                    <span class="summary-count" id="regularTotalCount">(0 total services)</span>
+                </div>
+            </section>
+
+            <!-- Special Events Section -->
+            <section id="special-events" class="content-section">
+                <div class="tithe-header">
+                    <div class="tithe-title">
+                        <h2>Events & Services Management</h2>
+                        <p class="tithe-subtitle">Manage church events and services</p>
+                    </div>
+                    <div class="tithe-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <div class="tithe-navigation">
+                    <button class="btn btn-gray back-btn" onclick="showEventsMain()">
+                        <i class="fas fa-arrow-left"></i> Back to Events
+                    </button>
+                    <div class="tithe-page-title">
+                        <i class="fas fa-star"></i>
+                        <h3>Special Events</h3>
+                    </div>
+                </div>
+
+                <div class="tithe-description">
+                    <h3>Special Events</h3>
+                    <p>Manage and track special occasions, celebrations, and unique church events</p>
+                </div>
+
+                <div class="tithe-filters">
+                    <div class="filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="specialSearchInput" placeholder="Search by event name or location..." onkeyup="filterSpecialEventsData()">
+                        </div>
+                        <div class="date-filters">
+                            <div class="date-input-group">
+                                <label for="specialDateFrom">From:</label>
+                                <input type="date" id="specialDateFrom" onchange="filterSpecialEventsData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="specialDateTo">To:</label>
+                                <input type="date" id="specialDateTo" onchange="filterSpecialEventsData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="specialStatusFilter">Status:</label>
+                                <select id="specialStatusFilter" onchange="filterSpecialEventsData()">
+                                    <option value="">All Status</option>
+                                    <option value="planned">Planned</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-gray btn-sm" onclick="clearSpecialEventsFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tithe-actions">
+                    <button class="btn btn-orange" id="addSpecialEventBtn" onclick="showAddSpecialEventModal()">
+                        <i class="fas fa-plus"></i> Add Event
+                    </button>
+                    <button class="btn btn-green" id="confirmSelectedSpecialBtn" onclick="confirmSelectedSpecialEvents()" style="display: none;">
+                        <i class="fas fa-check"></i> Confirm Selected
+                    </button>
+                    <button class="btn btn-blue" id="completeSelectedSpecialBtn" onclick="completeSelectedSpecialEvents()" style="display: none;">
+                        <i class="fas fa-check-circle"></i> Mark Complete
+                    </button>
+                    <button class="btn btn-gray" id="exportSpecialEventsBtn" onclick="exportSpecialEventsData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tithe-table-container">
+                    <table class="tithe-table" id="specialEventsTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllSpecial" onchange="toggleAllSpecialSelection()"></th>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Quick Actions</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="specialEventsTableBody">
+                            <tr>
+                                <td colspan="8" class="no-data">Loading special events...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tithe-summary">
+                    <span class="summary-label">Planned Events:</span>
+                    <span class="summary-amount" id="specialPlannedCount">0</span>
+                    <span class="summary-label">Confirmed Events:</span>
+                    <span class="summary-amount" id="specialConfirmedCount">0</span>
+                    <span class="summary-count" id="specialTotalCount">(0 total events)</span>
+                </div>
+            </section>
+
+            <!-- Ministry Events Section -->
+            <section id="ministry-events" class="content-section">
+                <div class="tithe-header">
+                    <div class="tithe-title">
+                        <h2>Events & Services Management</h2>
+                        <p class="tithe-subtitle">Manage church events and services</p>
+                    </div>
+                    <div class="tithe-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <div class="tithe-navigation">
+                    <button class="btn btn-gray back-btn" onclick="showEventsMain()">
+                        <i class="fas fa-arrow-left"></i> Back to Events
+                    </button>
+                    <div class="tithe-page-title">
+                        <i class="fas fa-users"></i>
+                        <h3>Ministry Events</h3>
+                    </div>
+                </div>
+
+                <div class="tithe-description">
+                    <h3>Ministry Events</h3>
+                    <p>Manage and track ministry-specific activities, programs, and outreach events</p>
+                </div>
+
+                <div class="tithe-filters">
+                    <div class="filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="ministrySearchInput" placeholder="Search by event name or location..." onkeyup="filterMinistryEventsData()">
+                        </div>
+                        <div class="date-filters">
+                            <div class="date-input-group">
+                                <label for="ministryDateFrom">From:</label>
+                                <input type="date" id="ministryDateFrom" onchange="filterMinistryEventsData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="ministryDateTo">To:</label>
+                                <input type="date" id="ministryDateTo" onchange="filterMinistryEventsData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="ministryStatusFilter">Status:</label>
+                                <select id="ministryStatusFilter" onchange="filterMinistryEventsData()">
+                                    <option value="">All Status</option>
+                                    <option value="planned">Planned</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-gray btn-sm" onclick="clearMinistryEventsFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tithe-actions">
+                    <button class="btn btn-orange" id="addMinistryEventBtn" onclick="showAddMinistryEventModal()">
+                        <i class="fas fa-plus"></i> Add Event
+                    </button>
+                    <button class="btn btn-green" id="confirmSelectedMinistryBtn" onclick="confirmSelectedMinistryEvents()" style="display: none;">
+                        <i class="fas fa-check"></i> Confirm Selected
+                    </button>
+                    <button class="btn btn-blue" id="completeSelectedMinistryBtn" onclick="completeSelectedMinistryEvents()" style="display: none;">
+                        <i class="fas fa-check-circle"></i> Mark Complete
+                    </button>
+                    <button class="btn btn-gray" id="exportMinistryEventsBtn" onclick="exportMinistryEventsData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tithe-table-container">
+                    <table class="tithe-table" id="ministryEventsTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllMinistry" onchange="toggleAllMinistrySelection()"></th>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Quick Actions</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ministryEventsTableBody">
+                            <tr>
+                                <td colspan="8" class="no-data">Loading ministry events...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tithe-summary">
+                    <span class="summary-label">Planned Events:</span>
+                    <span class="summary-amount" id="ministryPlannedCount">0</span>
+                    <span class="summary-label">Confirmed Events:</span>
+                    <span class="summary-amount" id="ministryConfirmedCount">0</span>
+                    <span class="summary-count" id="ministryTotalCount">(0 total events)</span>
+                </div>
+            </section>
+
+            <!-- Community Events Section -->
+            <section id="community-events" class="content-section">
+                <div class="tithe-header">
+                    <div class="tithe-title">
+                        <h2>Events & Services Management</h2>
+                        <p class="tithe-subtitle">Manage church events and services</p>
+                    </div>
+                    <div class="tithe-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <div class="tithe-navigation">
+                    <button class="btn btn-gray back-btn" onclick="showEventsMain()">
+                        <i class="fas fa-arrow-left"></i> Back to Events
+                    </button>
+                    <div class="tithe-page-title">
+                        <i class="fas fa-globe"></i>
+                        <h3>Community Events</h3>
+                    </div>
+                </div>
+
+                <div class="tithe-description">
+                    <h3>Community Events</h3>
+                    <p>Manage and track community outreach, engagement, and public events</p>
+                </div>
+
+                <div class="tithe-filters">
+                    <div class="filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="communitySearchInput" placeholder="Search by event name or location..." onkeyup="filterCommunityEventsData()">
+                        </div>
+                        <div class="date-filters">
+                            <div class="date-input-group">
+                                <label for="communityDateFrom">From:</label>
+                                <input type="date" id="communityDateFrom" onchange="filterCommunityEventsData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="communityDateTo">To:</label>
+                                <input type="date" id="communityDateTo" onchange="filterCommunityEventsData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="communityStatusFilter">Status:</label>
+                                <select id="communityStatusFilter" onchange="filterCommunityEventsData()">
+                                    <option value="">All Status</option>
+                                    <option value="planned">Planned</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-gray btn-sm" onclick="clearCommunityEventsFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tithe-actions">
+                    <button class="btn btn-orange" id="addCommunityEventBtn" onclick="showAddCommunityEventModal()">
+                        <i class="fas fa-plus"></i> Add Event
+                    </button>
+                    <button class="btn btn-green" id="confirmSelectedCommunityBtn" onclick="confirmSelectedCommunityEvents()" style="display: none;">
+                        <i class="fas fa-check"></i> Confirm Selected
+                    </button>
+                    <button class="btn btn-blue" id="completeSelectedCommunityBtn" onclick="completeSelectedCommunityEvents()" style="display: none;">
+                        <i class="fas fa-check-circle"></i> Mark Complete
+                    </button>
+                    <button class="btn btn-gray" id="exportCommunityEventsBtn" onclick="exportCommunityEventsData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tithe-table-container">
+                    <table class="tithe-table" id="communityEventsTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllCommunity" onchange="toggleAllCommunitySelection()"></th>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Quick Actions</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="communityEventsTableBody">
+                            <tr>
+                                <td colspan="8" class="no-data">Loading community events...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tithe-summary">
+                    <span class="summary-label">Planned Events:</span>
+                    <span class="summary-amount" id="communityPlannedCount">0</span>
+                    <span class="summary-label">Confirmed Events:</span>
+                    <span class="summary-amount" id="communityConfirmedCount">0</span>
+                    <span class="summary-count" id="communityTotalCount">(0 total events)</span>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section">
+                <div class="reports-header">
+                    <div class="reports-title">
+                        <button class="btn btn-outline back-btn" onclick="event.stopPropagation(); console.log('Back to Dashboard clicked'); showMainDashboard();" style="margin-right: 1rem;">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </button>
+                        <div>
+                            <h2>Analytics & Reports</h2>
+                            <p class="reports-subtitle">Comprehensive insights and data-driven decisions</p>
+                        </div>
+                    </div>
+            <div class="reports-actions">
+                <button class="btn btn-outline" onclick="exportAllReports()">
+                    <i class="fas fa-download"></i> Export All
+                </button>
+                <button class="btn btn-primary" onclick="refreshAllReports()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+                </div>
+
+                <!-- Quick Stats Overview -->
+                <div class="reports-overview">
+                    <div class="overview-card financial">
+                        <div class="card-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="overviewRevenue">₵0</h3>
+                            <p>Total Revenue</p>
+                            <span class="trend positive" id="revenueTrend">+0%</span>
+                        </div>
+                    </div>
+                    <div class="overview-card members">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="overviewMembers">0</h3>
+                            <p>Active Members</p>
+                            <span class="trend positive" id="membersTrend">+0%</span>
+                        </div>
+                    </div>
+                    <div class="overview-card events">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="overviewEvents">0</h3>
+                            <p>Upcoming Events</p>
+                            <span class="trend neutral" id="eventsTrend">0</span>
+                        </div>
+                    </div>
+                    <div class="overview-card attendance">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="overviewAttendance">0</h3>
+                            <p>Avg Attendance</p>
+                            <span class="trend positive" id="attendanceTrend">+0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Categories -->
+                <div class="reports-categories">
+                    <div class="report-category" onclick="showReportType('financial')">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn-icon" onclick="event.stopPropagation(); exportFinancialReport()" title="Export">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon" onclick="event.stopPropagation(); printFinancialReport()" title="Print">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="category-content">
+                            <h4>Financial Analytics</h4>
+                            <p>Revenue analysis, expense tracking, and financial insights</p>
+                            <div class="category-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="financialTotal">₵0</span>
+                                    <span class="stat-label">Total Revenue</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="financialGrowth">+0%</span>
+                                    <span class="stat-label">Growth</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-category" onclick="showReportType('membership')">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn-icon" onclick="event.stopPropagation(); exportMembershipReport()" title="Export">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon" onclick="event.stopPropagation(); printMembershipReport()" title="Print">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="category-content">
+                            <h4>Membership Analytics</h4>
+                            <p>Member demographics, growth patterns, and engagement metrics</p>
+                            <div class="category-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="membershipTotal">0</span>
+                                    <span class="stat-label">Total Members</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="membershipGrowth">+0</span>
+                                    <span class="stat-label">New This Month</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-category" onclick="showReportType('events')">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn-icon" onclick="event.stopPropagation(); exportEventsReport()" title="Export">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon" onclick="event.stopPropagation(); printEventsReport()" title="Print">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="category-content">
+                            <h4>Events Analytics</h4>
+                            <p>Event management, attendance tracking, and performance metrics</p>
+                            <div class="category-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="eventsTotal">0</span>
+                                    <span class="stat-label">Total Events</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="eventsUpcoming">0</span>
+                                    <span class="stat-label">Upcoming</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-category" onclick="showReportType('attendance')">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn-icon" onclick="event.stopPropagation(); exportAttendanceReport()" title="Export">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon" onclick="event.stopPropagation(); printAttendanceReport()" title="Print">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="category-content">
+                            <h4>Attendance Analytics</h4>
+                            <p>Service attendance patterns, trends, and engagement analysis</p>
+                            <div class="category-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="attendanceAvg">0</span>
+                                    <span class="stat-label">Avg Attendance</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="attendancePeak">0</span>
+                                    <span class="stat-label">Peak Attendance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Reports Section -->
+                <div id="financial-reports" class="report-section" style="display: none;">
+                    <div class="report-header">
+                        <button class="btn btn-outline back-btn" onclick="event.stopPropagation(); console.log('Back to Reports clicked'); showReportsMain();">
+                            <i class="fas fa-arrow-left"></i> Back to Reports
+                        </button>
+                        <div class="report-title">
+                            <i class="fas fa-dollar-sign"></i>
+                            <h3>Financial Analytics</h3>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-outline" onclick="exportFinancialReport()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-primary" onclick="printFinancialReport()">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-filters">
+                        <div class="filter-group">
+                            <div class="date-filters">
+                                <div class="date-input-group">
+                                    <label for="financialDateFrom">From:</label>
+                                    <input type="date" id="financialDateFrom" onchange="updateFinancialReports()">
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="financialDateTo">To:</label>
+                                    <input type="date" id="financialDateTo" onchange="updateFinancialReports()">
+                                </div>
+                                <button class="btn btn-outline btn-sm" onclick="clearFinancialFilters()">
+                                    <i class="fas fa-times"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Overview Cards -->
+                    <div class="financial-overview">
+                        <div class="overview-card">
+                            <div class="card-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 id="tithesAmount">₵0.00</h3>
+                                <p>Tithes</p>
+                                <div class="card-stats">
+                                    <span class="stat-item">
+                                        <small>Transactions: </small>
+                                        <strong id="tithesCount">0</strong>
+                                    </span>
+                                    <span class="trend positive" id="tithesTrend">+0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="card-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 id="offeringsAmount">₵0.00</h3>
+                                <p>Offerings</p>
+                                <div class="card-stats">
+                                    <span class="stat-item">
+                                        <small>Transactions: </small>
+                                        <strong id="offeringsCount">0</strong>
+                                    </span>
+                                    <span class="trend positive" id="offeringsTrend">+0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 id="reportsDuesAmount">₵0.00</h3>
+                                <p>Dues</p>
+                                <div class="card-stats">
+                                    <span class="stat-item">
+                                        <small>Transactions: </small>
+                                        <strong id="reportsDuesCount">0</strong>
+                                    </span>
+                                    <span class="trend positive" id="reportsDuesTrend">+0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="card-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 id="reportsSpecialAmount">₵0.00</h3>
+                                <p>Special Giving</p>
+                                <div class="card-stats">
+                                    <span class="stat-item">
+                                        <small>Transactions: </small>
+                                        <strong id="reportsSpecialCount">0</strong>
+                                    </span>
+                                    <span class="trend positive" id="reportsSpecialTrend">+0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Performance Indicators -->
+                    <div class="kpi-section">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h4>Total Revenue</h4>
+                                <h2 id="reportsTotalRevenue">₵0.00</h2>
+                                <div class="kpi-details">
+                                    <span class="kpi-label">Growth:</span>
+                                    <span class="kpi-value positive" id="reportsTotalGrowth">+0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h4>Total Transactions</h4>
+                                <h2 id="reportsTotalTransactions">0</h2>
+                                <div class="kpi-details">
+                                    <span class="kpi-label">Avg Value:</span>
+                                    <span class="kpi-value" id="reportsAvgTransaction">₵0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h4>Highest Single Gift</h4>
+                                <h2 id="reportsMaxTransaction">₵0.00</h2>
+                                <div class="kpi-details">
+                                    <span class="kpi-label">Lowest:</span>
+                                    <span class="kpi-value" id="reportsMinTransaction">₵0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-cards">
+                        <div class="report-card large">
+                            <div class="card-header">
+                                <h4>Revenue Breakdown</h4>
+                                <div class="card-actions">
+                                    <button class="btn-icon" onclick="toggleChartType('pie')" title="Pie Chart">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="toggleChartType('doughnut')" title="Doughnut Chart">
+                                        <i class="fas fa-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-container">
+                                    <canvas id="revenueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="report-card large">
+                            <div class="card-header">
+                                <h4>Financial Trends</h4>
+                                <div class="card-actions">
+                                    <button class="btn-icon" onclick="toggleTrendPeriod('6m')" title="6 Months">
+                                        6M
+                                    </button>
+                                    <button class="btn-icon" onclick="toggleTrendPeriod('12m')" title="12 Months">
+                                        12M
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-container">
+                                    <canvas id="financialTrendChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="card-header">
+                                <h4>Weekly Performance</h4>
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-container">
+                                    <canvas id="weeklyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="card-header">
+                                <h4>Payment Methods</h4>
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-container">
+                                    <canvas id="paymentMethodsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="report-card large">
+                            <div class="card-header">
+                                <h4>Top Contributors</h4>
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="contributors-table" id="contributorsTable">
+                                    <div class="table-header">
+                                        <div class="header-cell">Name</div>
+                                        <div class="header-cell">Total Amount</div>
+                                        <div class="header-cell">Transactions</div>
+                                        <div class="header-cell">Avg Gift</div>
+                                    </div>
+                                    <div class="table-body" id="contributorsTableBody">
+                                        <!-- Contributors will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="report-card large">
+                            <div class="card-header">
+                                <h4>Daily Revenue Trend</h4>
+                                <i class="fas fa-chart-area"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-container">
+                                    <canvas id="dailyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Membership Reports Section -->
+                <div id="membership-reports" class="report-section" style="display: none;">
+                    <div class="report-header">
+                        <button class="btn btn-gray back-btn" onclick="event.stopPropagation(); showReportsMain();">
+                            <i class="fas fa-arrow-left"></i> Back to Reports
+                        </button>
+                        <div class="report-title">
+                            <i class="fas fa-users"></i>
+                            <h3>Membership Reports</h3>
+                        </div>
+                    </div>
+
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <div class="card-header">
+                                <h4>Member Statistics</h4>
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="member-stats" id="memberStats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Members:</span>
+                                        <span class="stat-value" id="reportsTotalMembers">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Active Members:</span>
+                                        <span class="stat-value" id="reportsActiveMembers">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">New This Month:</span>
+                                        <span class="stat-value" id="reportsNewMembers">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Visitors:</span>
+                                        <span class="stat-value" id="reportsVisitors">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="card-header">
+                                <h4>Member Growth</h4>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="growth-chart" id="growthChart">
+                                    <canvas id="memberGrowthChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-actions">
+                        <button class="btn btn-orange" onclick="exportMembershipReport()">
+                            <i class="fas fa-download"></i> Export Membership Report
+                        </button>
+                        <button class="btn btn-blue" onclick="printMembershipReport()">
+                            <i class="fas fa-print"></i> Print Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Events Reports Section -->
+                <div id="events-reports" class="report-section" style="display: none;">
+                    <div class="report-header">
+                        <button class="btn btn-gray back-btn" onclick="event.stopPropagation(); showReportsMain();">
+                            <i class="fas fa-arrow-left"></i> Back to Reports
+                        </button>
+                        <div class="report-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h3>Events Reports</h3>
+                        </div>
+                    </div>
+
+                    <div class="report-filters">
+                        <div class="filter-group">
+                            <div class="date-filters">
+                                <div class="date-input-group">
+                                    <label for="eventsDateFrom">From:</label>
+                                    <input type="date" id="eventsDateFrom" onchange="updateEventsReports()">
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="eventsDateTo">To:</label>
+                                    <input type="date" id="eventsDateTo" onchange="updateEventsReports()">
+                                </div>
+                                <button class="btn btn-gray btn-sm" onclick="clearEventsFilters()">
+                                    <i class="fas fa-times"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <div class="card-header">
+                                <h4>Event Statistics</h4>
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="event-stats" id="eventStats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Events:</span>
+                                        <span class="stat-value" id="totalEvents">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Regular Services:</span>
+                                        <span class="stat-value" id="regularEvents">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Special Events:</span>
+                                        <span class="stat-value" id="specialEvents">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Ministry Events:</span>
+                                        <span class="stat-value" id="ministryEvents">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Community Events:</span>
+                                        <span class="stat-value" id="communityEvents">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="card-header">
+                                <h4>Event Status Distribution</h4>
+                                <div class="card-actions">
+                                    <button class="btn-icon" onclick="toggleEventChartType('doughnut')" title="Doughnut Chart">
+                                        <i class="fas fa-circle"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="toggleEventChartType('pie')" title="Pie Chart">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-container">
+                                    <canvas id="eventStatusChart"></canvas>
+                                </div>
+                                <div class="chart-summary" id="eventStatusSummary">
+                                    <!-- Summary will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-actions">
+                        <button class="btn btn-orange" onclick="exportEventsReport()">
+                            <i class="fas fa-download"></i> Export Events Report
+                        </button>
+                        <button class="btn btn-blue" onclick="printEventsReport()">
+                            <i class="fas fa-print"></i> Print Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attendance Reports Section -->
+                <div id="attendance-reports" class="report-section" style="display: none;">
+                    <div class="report-header">
+                        <button class="btn btn-gray back-btn" onclick="event.stopPropagation(); showReportsMain();">
+                            <i class="fas fa-arrow-left"></i> Back to Reports
+                        </button>
+                        <div class="report-title">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Attendance Reports</h3>
+                        </div>
+                    </div>
+
+                    <div class="report-filters">
+                        <div class="filter-group">
+                            <div class="date-filters">
+                                <div class="date-input-group">
+                                    <label for="attendanceDateFrom">From:</label>
+                                    <input type="date" id="attendanceDateFrom" onchange="updateAttendanceReports()">
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="attendanceDateTo">To:</label>
+                                    <input type="date" id="attendanceDateTo" onchange="updateAttendanceReports()">
+                                </div>
+                                <button class="btn btn-gray btn-sm" onclick="clearAttendanceReportFilters()">
+                                    <i class="fas fa-times"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <div class="card-header">
+                                <h4>Attendance Summary</h4>
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="attendance-summary" id="attendanceSummary">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Average Attendance:</span>
+                                        <span class="stat-value" id="reportsAvgAttendance">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Peak Attendance:</span>
+                                        <span class="stat-value" id="reportsPeakAttendance">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Services:</span>
+                                        <span class="stat-value" id="reportsTotalServices">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="card-header">
+                                <h4>Attendance Trends</h4>
+                                <div class="card-actions">
+                                    <button class="btn-icon" onclick="toggleAttendanceChartType('line')" title="Line Chart">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="toggleAttendanceChartType('bar')" title="Bar Chart">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="toggleAttendanceChartType('filled')" title="Filled Line Chart">
+                                        <i class="fas fa-chart-area"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-container">
+                                    <canvas id="attendanceTrendChart"></canvas>
+                                </div>
+                                <div class="chart-summary" id="attendanceSummary">
+                                    <!-- Summary will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-actions">
+                        <button class="btn btn-orange" onclick="exportAttendanceReport()">
+                            <i class="fas fa-download"></i> Export Attendance Report
+                        </button>
+                        <button class="btn btn-blue" onclick="printAttendanceReport()">
+                            <i class="fas fa-print"></i> Print Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        <!-- Attendance Section -->
+        <section id="attendance" class="content-section">
+            <div class="attendance-header">
+                <div class="attendance-title">
+                    <h2>Attendance Management</h2>
+                    <p class="attendance-subtitle">Track and manage church service attendance records</p>
+                    </div>
+                <div class="attendance-user">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin User</span>
+                </div>
+            </div>
+
+            <!-- Attendance Category Cards -->
+            <div class="attendance-cards-container">
+                <div class="attendance-card" onclick="showAttendanceType('services')">
+                    <div class="attendance-card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="attendance-card-content">
+                        <h3>Total Services</h3>
+                        <p>Total church services tracked</p>
+                        <div class="attendance-card-metric">
+                            <span class="attendance-number" id="totalServicesCount">0</span>
+                            <span class="attendance-label">SERVICES</span>
+                    </div>
+                </div>
+                </div>
+
+                <div class="attendance-card" onclick="showAttendanceType('total')">
+                    <div class="attendance-card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="attendance-card-content">
+                        <h3>Total Attendance</h3>
+                        <p>Total people attended services</p>
+                        <div class="attendance-card-metric">
+                            <span class="attendance-number" id="totalAttendanceCount">0</span>
+                            <span class="attendance-label">PEOPLE</span>
+                    </div>
+                </div>
+                </div>
+
+                <div class="attendance-card" onclick="showAttendanceType('visitors')">
+                    <div class="attendance-card-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="attendance-card-content">
+                        <h3>First Time Visitors</h3>
+                        <p>New visitors to church</p>
+                        <div class="attendance-card-metric">
+                            <span class="attendance-number" id="visitorsCount">0</span>
+                            <span class="attendance-label">VISITORS</span>
+                    </div>
+                </div>
+                </div>
+
+                <div class="attendance-card" onclick="showAttendanceType('average')">
+                    <div class="attendance-card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="attendance-card-content">
+                        <h3>Average Attendance</h3>
+                        <p>Average attendance per service</p>
+                        <div class="attendance-card-metric">
+                            <span class="attendance-number" id="averageAttendanceCount">0</span>
+                            <span class="attendance-label">AVERAGE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Summary -->
+            <div class="attendance-summary">
+                <h3>Attendance Summary</h3>
+                <div class="attendance-summary-cards">
+                    <div class="attendance-summary-card">
+                        <div class="attendance-summary-number" id="thisWeekAttendance">0</div>
+                        <div class="attendance-summary-label">This Week</div>
+                    </div>
+                    <div class="attendance-summary-card">
+                        <div class="attendance-summary-number" id="thisMonthAttendance">0</div>
+                        <div class="attendance-summary-label">This Month</div>
+                    </div>
+                    <div class="attendance-summary-card">
+                        <div class="attendance-summary-number" id="totalRecords">0</div>
+                        <div class="attendance-summary-label">Total Records</div>
+                    </div>
+                    <div class="attendance-summary-card active-attendance">
+                        <div class="attendance-summary-number" id="activeServices">0</div>
+                        <div class="attendance-summary-label">Active Services</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Filters -->
+            <div class="attendance-filters">
+                <div class="filters-header">
+                    <h3><i class="fas fa-filter"></i> Filters & Search</h3>
+                    <button class="btn btn-outline btn-sm" onclick="clearAttendanceFilters()">
+                        <i class="fas fa-times"></i> Clear All
+                    </button>
+                </div>
+                <div class="filters-grid">
+                    <div class="filter-item">
+                        <label for="attendanceSearchInput">
+                            <i class="fas fa-search"></i> Search
+                        </label>
+                        <input type="text" id="attendanceSearchInput" placeholder="Search by service name..." onkeyup="filterAttendanceData()">
+                    </div>
+                    <div class="filter-item">
+                        <label for="attendanceServiceFilter">
+                            <i class="fas fa-calendar"></i> Service Type
+                        </label>
+                        <select id="attendanceServiceFilter" onchange="filterAttendanceData()">
+                            <option value="">All Services</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="attendanceDateFrom">
+                            <i class="fas fa-calendar-alt"></i> From Date
+                        </label>
+                        <input type="date" id="attendanceDateFrom" onchange="filterAttendanceData()">
+                    </div>
+                    <div class="filter-item">
+                        <label for="attendanceDateTo">
+                            <i class="fas fa-calendar-alt"></i> To Date
+                        </label>
+                        <input type="date" id="attendanceDateTo" onchange="filterAttendanceData()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Records Table -->
+            <div class="attendance-records-section">
+                <div class="attendance-records-header">
+                    <div class="records-title">
+                        <i class="fas fa-table"></i>
+                        <h3>Attendance Records</h3>
+                    </div>
+                    <div class="records-actions">
+                        <span class="records-count" id="recordsCount">0 records</span>
+                        <button class="btn btn-primary" onclick="showAddAttendanceModal()">
+                                <i class="fas fa-plus"></i> Add New
+                                </button>
+                    </div>
+                </div>
+                
+                <div class="attendance-table-container">
+                    <table class="members-table">
+                            <thead>
+                                <tr>
+                                <th><input type="checkbox" class="form-check-input"></th>
+                                <th><i class="fas fa-calendar"></i> SERVICE</th>
+                                <th><i class="fas fa-calendar"></i> DATE</th>
+                                <th><i class="fas fa-users"></i> TOTAL</th>
+                                <th><i class="fas fa-user-plus"></i> VISITORS</th>
+                                <th><i class="fas fa-child"></i> CHILDREN</th>
+                                <th><i class="fas fa-user"></i> ADULTS</th>
+                                <th><i class="fas fa-user-friends"></i> SENIORS</th>
+                                <th><i class="fas fa-file-alt"></i> NOTES</th>
+                                <th><i class="fas fa-cog"></i> ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                            <tr class="no-data">
+                                <td colspan="10" style="text-align: center; padding: 40px; color: #cccccc; font-style: italic;">
+                                    Loading attendance data...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+        </section>
+
+            <!-- Members Section -->
+            <section id="members" class="content-section">
+                <div class="members-header">
+                    <div class="members-title">
+                        <h2>Membership Management</h2>
+                        <p class="members-subtitle">Manage church members and visitors</p>
+                    </div>
+                    <div class="members-actions">
+                        <button class="btn btn-orange" id="addMemberBtn">
+                            <i class="fas fa-user-plus"></i> Add New Person
+                        </button>
+                        <button class="btn btn-gray" id="exportMembersBtn" onclick="exportMembers()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="members-filters">
+                    <div class="filter-group">
+                        <label for="memberStatusFilter">Filter by Status:</label>
+                        <select id="memberStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active Members</option>
+                            <option value="visitor">Visitors</option>
+                            <option value="prospect">Prospects</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="transferred">Transferred</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <input type="text" id="memberSearch" placeholder="Search by name...">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+
+                <div class="members-table-container">
+                    <table class="members-table" id="membersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Join Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">Loading members...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="members-summary" id="membersSummary">
+                    <div class="summary-item">
+                        <span class="summary-label">Total People:</span>
+                        <span class="summary-value" id="totalPeople">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Active Members:</span>
+                        <span class="summary-value" id="activeMembers">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Visitors:</span>
+                        <span class="summary-value" id="visitors">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Prospects:</span>
+                        <span class="summary-value" id="prospects">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tithe Collection Section -->
+            <section id="tithe-collection" class="content-section">
+                <div class="tithe-header">
+                    <div class="tithe-title">
+                        <h2>Financial Management</h2>
+                        <p class="tithe-subtitle">Manage church finances and donations</p>
+                    </div>
+                    <div class="tithe-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <div class="tithe-navigation">
+                    <button class="btn btn-gray back-btn" onclick="showFinancialMain()">
+                        <i class="fas fa-arrow-left"></i> Back to Financial
+                    </button>
+                    <div class="tithe-page-title">
+                        <i class="fas fa-hands-praying"></i>
+                        <h3>Tithe Collection</h3>
+                    </div>
+                </div>
+
+                <div class="tithe-description">
+                    <h3>Tithe Collection</h3>
+                    <p>Manage and track tithe collections from church members</p>
+                </div>
+
+                <div class="tithe-filters">
+                    <div class="filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="titheSearchInput" placeholder="Search by member name..." onkeyup="filterTitheData()">
+                        </div>
+                        <div class="date-filters">
+                            <div class="date-input-group">
+                                <label for="titheDateFrom">From:</label>
+                                <input type="date" id="titheDateFrom" onchange="filterTitheData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="titheDateTo">To:</label>
+                                <input type="date" id="titheDateTo" onchange="filterTitheData()">
+                            </div>
+                            <button class="btn btn-gray btn-sm" onclick="clearTitheFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tithe-actions">
+                    <button class="btn btn-orange" id="addTitheBtn" onclick="showAddTitheModal()">
+                        <i class="fas fa-plus"></i> Add Collection
+                    </button>
+                    <button class="btn btn-gray" id="exportTitheBtn" onclick="exportTitheData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tithe-table-container">
+                    <table class="tithe-table" id="titheTable">
+                        <thead>
+                            <tr>
+                                <th>Service Date</th>
+                                <th>Member Name</th>
+                                <th>Amount Paid</th>
+                                <th>Usher</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="titheTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">Loading tithe collections...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tithe-summary">
+                    <span class="summary-label">Total This Month:</span>
+                    <span class="summary-amount" id="titheMonthlyTotal">₵0.00</span>
+                </div>
+            </section>
+
+            <!-- Announcements Section -->
+            <section id="announcements" class="content-section">
+                <div class="section-header">
+                    <div class="header-content">
+                        <div class="header-text">
+                            <h2><i class="fas fa-bullhorn"></i> Announcement Management</h2>
+                            <p>Create, manage, and organize church announcements</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-outline" onclick="exportAnnouncements()">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                            <button class="btn btn-primary" id="addAnnouncementBtn" onclick="showAddAnnouncementModal()">
+                                <i class="fas fa-plus"></i> Add Announcement
+                            </button>
+                            <button class="btn btn-success" onclick="showAddAnnouncementModal()">
+                                <i class="fas fa-bullhorn"></i> New Announcement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Announcement Summary Cards -->
+                <div class="announcement-summary-cards">
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3 id="announcementTotalAnnouncements">0</h3>
+                            <p>Total Announcements</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3 id="announcementActiveAnnouncements">0</h3>
+                            <p>Active</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3 id="announcementUrgentAnnouncements">0</h3>
+                            <p>Urgent</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3 id="announcementDraftAnnouncements">0</h3>
+                            <p>Drafts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Add Section -->
+                <div class="quick-add-section">
+                    <div class="quick-add-content">
+                        <div class="quick-add-text">
+                            <h3><i class="fas fa-plus-circle"></i> Ready to Create an Announcement?</h3>
+                            <p>Share important information with your congregation quickly and easily.</p>
+                        </div>
+                        <div class="quick-add-actions">
+                            <button class="btn btn-primary btn-lg" onclick="showAddAnnouncementModal()">
+                                <i class="fas fa-plus"></i> Create New Announcement
+                            </button>
+                            <button class="btn btn-outline btn-lg" onclick="showAddAnnouncementModal()">
+                                <i class="fas fa-bullhorn"></i> Quick Announcement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Filters -->
+                <div class="announcement-filters">
+                    <div class="filters-header">
+                        <h3>Filters</h3>
+                        <button class="btn btn-sm btn-outline" onclick="clearAnnouncementFilters()">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label for="announcementSearchInput">Search</label>
+                            <input type="text" id="announcementSearchInput" placeholder="Search announcements...">
+                        </div>
+                        <div class="filter-group">
+                            <label for="announcementTypeFilter">Type</label>
+                            <select id="announcementTypeFilter">
+                                <option value="">All Types</option>
+                                <option value="service">Service</option>
+                                <option value="event">Event</option>
+                                <option value="general">General</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="announcementStatusFilter">Status</label>
+                            <select id="announcementStatusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="draft">Draft</option>
+                                <option value="archived">Archived</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="announcementPriorityFilter">Priority</label>
+                            <select id="announcementPriorityFilter">
+                                <option value="">All Priorities</option>
+                                <option value="urgent">Urgent</option>
+                                <option value="high">High</option>
+                                <option value="normal">Normal</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="announcementDateFrom">Date From</label>
+                            <input type="date" id="announcementDateFrom">
+                        </div>
+                        <div class="filter-group">
+                            <label for="announcementDateTo">Date To</label>
+                            <input type="date" id="announcementDateTo">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Toggle -->
+                <div class="view-toggle">
+                    <div class="toggle-buttons">
+                        <button class="toggle-btn active" onclick="toggleAnnouncementView('grid')" id="gridViewBtn">
+                            <i class="fas fa-th"></i> Grid
+                        </button>
+                        <button class="toggle-btn" onclick="toggleAnnouncementView('list')" id="listViewBtn">
+                            <i class="fas fa-list"></i> List
+                        </button>
+                    </div>
+                    <div class="view-info">
+                        <span id="announcementRecordCount">0 records</span>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="announcementLoading" class="loading-state" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Loading announcements...</p>
+                </div>
+
+                <!-- Announcements Grid View -->
+                <div class="announcements-grid" id="announcementsGrid">
+                    <div class="no-data">No announcements found</div>
+                </div>
+
+                <!-- Announcements List View -->
+                <div class="announcements-list" id="announcementsList" style="display: none;">
+                    <div class="list-header">
+                        <div class="list-column">Title</div>
+                        <div class="list-column">Type</div>
+                        <div class="list-column">Priority</div>
+                        <div class="list-column">Status</div>
+                        <div class="list-column">Date</div>
+                        <div class="list-column">Actions</div>
+                    </div>
+                    <div class="list-content" id="announcementListContent">
+                        <div class="no-data">No announcements found</div>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions" id="announcementBulkActions" style="display: none;">
+                    <div class="bulk-info">
+                        <span id="selectedAnnouncementCount">0</span> selected
+                    </div>
+                    <div class="bulk-buttons">
+                        <button class="btn btn-sm btn-outline" onclick="bulkUpdateAnnouncementStatus('active')">
+                            <i class="fas fa-check"></i> Activate
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="bulkUpdateAnnouncementStatus('draft')">
+                            <i class="fas fa-edit"></i> Draft
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="bulkUpdateAnnouncementStatus('archived')">
+                            <i class="fas fa-archive"></i> Archive
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="bulkDeleteAnnouncements()">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Floating Action Button for Mobile -->
+                <div class="floating-action-btn" onclick="showAddAnnouncementModal()" title="Add New Announcement">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </section>
+
+            <!-- Offering Collection Section -->
+            <section id="offering-collection" class="content-section">
+                <div class="tithe-header">
+                    <div class="tithe-title">
+                        <h2>Financial Management</h2>
+                        <p class="tithe-subtitle">Manage church finances and donations</p>
+                    </div>
+                    <div class="tithe-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <div class="tithe-navigation">
+                    <button class="btn btn-gray back-btn" onclick="showFinancialMain()">
+                        <i class="fas fa-arrow-left"></i> Back to Financial
+                    </button>
+                    <div class="tithe-page-title">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h3>Offering Collection</h3>
+                    </div>
+                </div>
+
+                <div class="tithe-description">
+                    <h3>Offering Collection</h3>
+                    <p>Manage and track offering collections from church services</p>
+                </div>
+
+                <div class="tithe-filters">
+                    <div class="filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="offeringSearchInput" placeholder="Search by usher or notes..." onkeyup="filterOfferingData()">
+                        </div>
+                        <div class="date-filters">
+                            <div class="date-input-group">
+                                <label for="offeringDateFrom">From:</label>
+                                <input type="date" id="offeringDateFrom" onchange="filterOfferingData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="offeringDateTo">To:</label>
+                                <input type="date" id="offeringDateTo" onchange="filterOfferingData()">
+                            </div>
+                            <button class="btn btn-gray btn-sm" onclick="clearOfferingFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tithe-actions">
+                    <button class="btn btn-orange" id="addOfferingBtn" onclick="showAddOfferingModal()">
+                        <i class="fas fa-plus"></i> Add Collection
+                    </button>
+                    <button class="btn btn-gray" id="exportOfferingBtn" onclick="exportOfferingData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tithe-table-container">
+                    <table class="tithe-table" id="offeringTable">
+                        <thead>
+                            <tr>
+                                <th>Service Date</th>
+                                <th>Amount Collected</th>
+                                <th>Usher</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="offeringTableBody">
+                            <tr>
+                                <td colspan="5" class="no-data">Loading offering collections...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tithe-summary">
+                    <span class="summary-label">Total This Month:</span>
+                    <span class="summary-amount" id="offeringMonthlyTotal">₵0.00</span>
+                </div>
+            </section>
+
+            <!-- Dues Collection Section -->
+            <section id="dues-collection" class="content-section">
+                <div class="tithe-header">
+                    <div class="tithe-title">
+                        <h2>Financial Management</h2>
+                        <p class="tithe-subtitle">Manage church finances and donations</p>
+                    </div>
+                    <div class="tithe-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <div class="tithe-navigation">
+                    <button class="btn btn-gray back-btn" onclick="showFinancialMain()">
+                        <i class="fas fa-arrow-left"></i> Back to Financial
+                    </button>
+                    <div class="tithe-page-title">
+                        <i class="fas fa-wallet"></i>
+                        <h3>Dues Collection</h3>
+                    </div>
+                </div>
+
+                <div class="tithe-description">
+                    <h3>Dues Collection</h3>
+                    <p>Manage and track member dues payments and contributions</p>
+                </div>
+
+                <div class="tithe-filters">
+                    <div class="filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="duesSearchInput" placeholder="Search by member name..." onkeyup="filterDuesData()">
+                        </div>
+                        <div class="date-filters">
+                            <div class="date-input-group">
+                                <label for="duesDateFrom">From:</label>
+                                <input type="date" id="duesDateFrom" onchange="filterDuesData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="duesDateTo">To:</label>
+                                <input type="date" id="duesDateTo" onchange="filterDuesData()">
+                            </div>
+                            <button class="btn btn-gray btn-sm" onclick="clearDuesFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tithe-actions">
+                    <button class="btn btn-orange" id="addDuesBtn" onclick="showAddDuesModal()">
+                        <i class="fas fa-plus"></i> Add Dues Payment
+                    </button>
+                    <button class="btn btn-gray" id="exportDuesBtn" onclick="exportDuesData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tithe-table-container">
+                    <table class="tithe-table" id="duesTable">
+                        <thead>
+                            <tr>
+                                <th>Member Name</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Method</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="duesTableBody">
+                            <tr>
+                                <td colspan="5" class="no-data">Loading dues payments...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tithe-summary">
+                    <span class="summary-label">Total This Month:</span>
+                    <span class="summary-amount" id="duesMonthlyTotal">₵0.00</span>
+                    <span class="summary-count" id="duesPaymentCount">(0 payments received)</span>
+                </div>
+            </section>
+
+            <!-- Special Giving Section -->
+            <section id="special-giving" class="content-section">
+                <div class="tithe-header">
+                    <div class="tithe-title">
+                        <h2>Financial Management</h2>
+                        <p class="tithe-subtitle">Manage church finances and donations</p>
+                    </div>
+                    <div class="tithe-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                    </div>
+                </div>
+
+                <div class="tithe-navigation">
+                    <button class="btn btn-gray back-btn" onclick="showFinancialMain()">
+                        <i class="fas fa-arrow-left"></i> Back to Financial
+                    </button>
+                    <div class="tithe-page-title">
+                        <i class="fas fa-gift"></i>
+                        <h3>Special Giving & Donations</h3>
+                    </div>
+                </div>
+
+                <div class="tithe-description">
+                    <h3>Special Giving & Donations</h3>
+                    <p>Manage and track special donations, gifts, and contributions</p>
+                </div>
+
+                <div class="tithe-filters">
+                    <div class="filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="specialGivingSearchInput" placeholder="Search by donor name or type..." onkeyup="filterSpecialData()">
+                        </div>
+                        <div class="date-filters">
+                            <div class="date-input-group">
+                                <label for="specialDateFrom">From:</label>
+                                <input type="date" id="specialDateFrom" onchange="filterSpecialData()">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="specialDateTo">To:</label>
+                                <input type="date" id="specialDateTo" onchange="filterSpecialData()">
+                            </div>
+                            <button class="btn btn-gray btn-sm" onclick="clearSpecialFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tithe-actions">
+                    <button class="btn btn-orange" id="addSpecialBtn" onclick="showAddSpecialModal()">
+                        <i class="fas fa-plus"></i> Add Gift
+                    </button>
+                    <button class="btn btn-gray" id="exportSpecialBtn" onclick="exportSpecialData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tithe-table-container">
+                    <table class="tithe-table" id="specialTable">
+                        <thead>
+                            <tr>
+                                <th>Donor Name</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="specialTableBody">
+                            <tr>
+                                <td colspan="5" class="no-data">Loading special giving data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tithe-summary">
+                    <span class="summary-label">Total This Month:</span>
+                    <span class="summary-amount" id="specialMonthlyTotal">₵0.00</span>
+                    <span class="summary-count" id="specialGiftCount">(0 gifts received)</span>
+                </div>
+
+                <div class="special-summary-breakdown">
+                    <span class="summary-label">Breakdown by Type:</span>
+                    <div id="specialTypeBreakdown"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Attendance Modal -->
+    <div id="attendanceModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="attendanceModalTitle">Add Attendance Record</h3>
+                <span class="close" onclick="closeAttendanceModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="attendanceForm">
+                    <input type="hidden" id="attendanceId">
+                    <div class="form-group">
+                        <label for="attendanceService">Service *</label>
+                        <input type="text" id="attendanceService" placeholder="Enter service name (e.g., Sunday Morning Service)" required>
+                        <div class="service-suggestions" id="serviceSuggestions" style="display: none;">
+                            <!-- Suggestions will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceDate">Date *</label>
+                        <input type="date" id="attendanceDate" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="attendanceTotal">Total Attendance *</label>
+                            <input type="number" id="attendanceTotal" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="attendanceVisitors">First Time Visitors</label>
+                            <input type="number" id="attendanceVisitors" min="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="attendanceChildren">Children (0-12)</label>
+                            <input type="number" id="attendanceChildren" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="attendanceAdults">Adults (13-64)</label>
+                            <input type="number" id="attendanceAdults" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="attendanceSeniors">Seniors (65+)</label>
+                            <input type="number" id="attendanceSeniors" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceNotes">Notes</label>
+                        <textarea id="attendanceNotes" rows="3" placeholder="Any additional notes about the service..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" style="background: white !important; border-top: 2px solid #dee2e6 !important; padding: 20px !important; display: flex !important; justify-content: flex-end !important; gap: 15px !important;">
+                <button onclick="closeAttendanceModal()" style="background: #dc3545 !important; color: white !important; border: 2px solid #dc3545 !important; padding: 10px 20px !important; border-radius: 6px !important; font-weight: 600 !important; cursor: pointer !important; font-size: 14px !important; min-width: 80px !important;">Cancel</button>
+                <button onclick="saveAttendance()" style="background: #28a745 !important; color: white !important; border: 2px solid #28a745 !important; padding: 10px 20px !important; border-radius: 6px !important; font-weight: 600 !important; cursor: pointer !important; font-size: 14px !important; min-width: 120px !important;">Save Attendance</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Attendance Modal -->
+    <div id="viewAttendanceModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Attendance Details</h3>
+                <span class="close" onclick="closeViewAttendanceModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="attendance-details">
+                    <div class="detail-item">
+                        <label>Service:</label>
+                        <span id="viewAttendanceService"></span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Date:</label>
+                        <span id="viewAttendanceDate"></span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Total Attendance:</label>
+                        <span id="viewAttendanceTotal"></span>
+                    </div>
+                    <div class="detail-item">
+                        <label>First Time Visitors:</label>
+                        <span id="viewAttendanceVisitors"></span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Children (0-12):</label>
+                        <span id="viewAttendanceChildren"></span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Adults (13-64):</label>
+                        <span id="viewAttendanceAdults"></span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Seniors (65+):</label>
+                        <span id="viewAttendanceSeniors"></span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Notes:</label>
+                        <span id="viewAttendanceNotes"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeViewAttendanceModal()">Close</button>
+                <button class="btn btn-primary" onclick="editAttendanceFromView()">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Announcement Modal -->
+    <div id="announcementModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="announcementModalTitle">Add Announcement</h3>
+                <span class="close" onclick="closeAnnouncementModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="announcementForm" onsubmit="event.preventDefault(); saveAnnouncement();">
+                    <input type="hidden" id="announcementId">
+                    
+                    <div class="form-group">
+                        <label for="announcementTitle">Title *</label>
+                        <input type="text" id="announcementTitle" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="announcementType">Type *</label>
+                            <select id="announcementType" required>
+                                <option value="general">General</option>
+                                <option value="service">Service</option>
+                                <option value="event">Event</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="announcementPriority">Priority</label>
+                            <select id="announcementPriority">
+                                <option value="normal">Normal</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="announcementDate">Date *</label>
+                            <input type="date" id="announcementDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="announcementStatus">Status</label>
+                            <select id="announcementStatus">
+                                <option value="draft">Draft</option>
+                                <option value="active">Active</option>
+                                <option value="archived">Archived</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="announcementContent">Content *</label>
+                        <textarea id="announcementContent" rows="6" required placeholder="Enter announcement content..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="announcementNotes">Notes</label>
+                        <textarea id="announcementNotes" rows="3" placeholder="Additional notes (optional)..."></textarea>
+                    </div>
+                    
+                    <!-- Inline Save Button -->
+                    <div class="form-actions">
+                        <div class="action-description">
+                            <p><i class="fas fa-info-circle"></i> Choose how you want to save this announcement:</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-primary btn-lg" onclick="saveAnnouncement()" title="Save this announcement and close the form">
+                                <i class="fas fa-save"></i> Save & Close
+                            </button>
+                            <button type="button" class="btn btn-success btn-lg" onclick="saveAndContinueAnnouncement()" title="Save this announcement and start creating another one">
+                                <i class="fas fa-plus"></i> Save & Add Another
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeAnnouncementModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-primary" onclick="saveAnnouncement()">
+                    <i class="fas fa-save"></i> Save & Close
+                </button>
+                <button class="btn btn-success" onclick="saveAndContinueAnnouncement()">
+                    <i class="fas fa-plus"></i> Save & Add Another
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Announcement Modal -->
+    <div id="viewAnnouncementModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Announcement Details</h3>
+                <span class="close" onclick="closeViewAnnouncementModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="view-details">
+                    <div class="detail-group">
+                        <label>Title:</label>
+                        <span id="viewAnnouncementTitle">-</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Type:</label>
+                        <span id="viewAnnouncementType">-</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Priority:</label>
+                        <span id="viewAnnouncementPriority">-</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Status:</label>
+                        <span id="viewAnnouncementStatus">-</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Date:</label>
+                        <span id="viewAnnouncementDate">-</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Content:</label>
+                        <div id="viewAnnouncementContent" class="content-display">-</div>
+                    </div>
+                    <div class="detail-group">
+                        <label>Notes:</label>
+                        <div id="viewAnnouncementNotes" class="content-display">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeViewAnnouncementModal()">Close</button>
+                <button class="btn btn-primary" onclick="editAnnouncementFromView()">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Login page functions
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation (in real app, this would connect to backend)
+            if (username && password) {
+                // Show welcome page
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('welcomePage').style.display = 'block';
+            } else {
+                alert('Please enter both username and password');
+            }
+        }
+        
+        // Welcome page functions
+        function enterDashboard() {
+            document.getElementById('welcomePage').style.display = 'none';
+            document.getElementById('mainContainer').style.display = 'block';
+        }
+        
+        function showFeatures() {
+            alert('Church Management System Features:\n\n• Member Management\n• Financial Tracking\n• Event Planning\n• Attendance Tracking\n• Analytics & Reports\n• Announcements\n\nClick "Enter Dashboard" to get started!');
+        }
+        
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Hide main container and show login page
+                document.getElementById('mainContainer').style.display = 'none';
+                document.getElementById('welcomePage').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'block';
+                
+                // Clear any stored data (in a real app, you'd clear session/tokens)
+                console.log('User logged out successfully');
+            }
+        }
+        
+        // Back to welcome page function
+        function goBackToWelcome() {
+            document.getElementById('mainContainer').style.display = 'none';
+            document.getElementById('welcomePage').style.display = 'block';
+            document.getElementById('loginPage').style.display = 'none';
+        }
+        
+        // Load real data from database for individual pages
+        async function loadFinancialData() {
+            try {
+                const response = await fetch('api/financial.php');
+                const data = await response.json();
+                
+                if (data && !data.error) {
+                    // Update financial summary cards
+                    const summaryCards = document.querySelectorAll('#financial .summary-card');
+                    if (summaryCards.length >= 4) {
+                        summaryCards[0].querySelector('.summary-value').textContent = `₵${data.total_tithe || 0}`;
+                        summaryCards[1].querySelector('.summary-value').textContent = `₵${data.total_offering || 0}`;
+                        summaryCards[2].querySelector('.summary-value').textContent = `₵${data.total_dues || 0}`;
+                        summaryCards[3].querySelector('.summary-value').textContent = `₵${data.total_special || 0}`;
+                    }
+                } else {
+                    showZeroFinancialData();
+                }
+            } catch (error) {
+                console.log('Error loading financial data:', error);
+                showZeroFinancialData();
+            }
+        }
+        
+        async function loadAttendanceData() {
+            try {
+                console.log('Loading attendance data from HTML function...');
+                
+                // Load both stats and records
+                const [statsResponse, recordsResponse] = await Promise.all([
+                    fetch('api/attendance.php?action=stats'),
+                    fetch('api/attendance.php?action=list')
+                ]);
+                
+                const statsData = await statsResponse.json();
+                const recordsData = await recordsResponse.json();
+                
+                if (statsData.success) {
+                    console.log('Attendance stats loaded:', statsData);
+                    updateAttendanceCardsHTML(statsData.data.stats);
+                } else {
+                    console.error('Failed to load attendance stats:', statsData.error);
+                    showZeroAttendanceDataHTML();
+                }
+                
+                if (recordsData.success) {
+                    console.log('Attendance records loaded:', recordsData);
+                    displayAttendanceRecordsHTML(recordsData.data);
+                } else {
+                    console.error('Failed to load attendance records:', recordsData.error);
+                    displayAttendanceErrorHTML('Failed to load attendance records');
+                }
+            } catch (error) {
+                console.error('Error loading attendance data:', error);
+                showZeroAttendanceDataHTML();
+                displayAttendanceErrorHTML('Error loading attendance data');
+            }
+        }
+        
+        function updateAttendanceCardsHTML(stats) {
+            console.log('Updating attendance cards with stats:', stats);
+            
+            // Update main attendance cards
+            const totalServicesElement = document.getElementById('totalServicesCount');
+            const totalAttendanceElement = document.getElementById('totalAttendanceCount');
+            const visitorsElement = document.getElementById('visitorsCount');
+            const averageElement = document.getElementById('averageAttendanceCount');
+            
+            console.log('Found elements:', {
+                totalServices: !!totalServicesElement,
+                totalAttendance: !!totalAttendanceElement,
+                visitors: !!visitorsElement,
+                average: !!averageElement
+            });
+            
+            if (totalServicesElement) {
+                totalServicesElement.textContent = stats.total_services || 0;
+                console.log('Updated totalServicesCount to:', stats.total_services || 0);
+            }
+            if (totalAttendanceElement) {
+                // Calculate total attendance from all records
+                const totalAttendance = attendanceRecords.reduce((sum, record) => sum + (parseInt(record.total_attendance) || 0), 0);
+                totalAttendanceElement.textContent = totalAttendance;
+                console.log('Updated totalAttendanceCount to:', totalAttendance);
+            }
+            if (visitorsElement) {
+                visitorsElement.textContent = stats.total_visitors || 0;
+                console.log('Updated visitorsCount to:', stats.total_visitors || 0);
+            }
+            if (averageElement) {
+                averageElement.textContent = Math.round(parseFloat(stats.avg_attendance) || 0);
+                console.log('Updated averageAttendanceCount to:', Math.round(parseFloat(stats.avg_attendance) || 0));
+            }
+            
+            // Update summary cards
+            const thisWeekElement = document.getElementById('thisWeekAttendance');
+            const thisMonthElement = document.getElementById('thisMonthAttendance');
+            const totalRecordsElement = document.getElementById('totalRecords');
+            const activeServicesElement = document.getElementById('activeServices');
+            
+            console.log('Found summary elements:', {
+                thisWeek: !!thisWeekElement,
+                thisMonth: !!thisMonthElement,
+                totalRecords: !!totalRecordsElement,
+                activeServices: !!activeServicesElement
+            });
+            
+            if (thisWeekElement) {
+                thisWeekElement.textContent = stats.total_services || 0;
+                console.log('Updated thisWeekAttendance to:', stats.total_services || 0);
+            }
+            if (thisMonthElement) {
+                thisMonthElement.textContent = stats.total_services || 0;
+                console.log('Updated thisMonthAttendance to:', stats.total_services || 0);
+            }
+            if (totalRecordsElement) {
+                totalRecordsElement.textContent = stats.total_services || 0;
+                console.log('Updated totalRecords to:', stats.total_services || 0);
+            }
+            if (activeServicesElement) {
+                activeServicesElement.textContent = stats.total_services || 0;
+                console.log('Updated activeServices to:', stats.total_services || 0);
+            }
+        }
+        
+        function showZeroAttendanceDataHTML() {
+            console.log('Setting attendance data to zero');
+            const elements = [
+                'totalServicesCount', 'totalAttendanceCount', 'visitorsCount', 'averageAttendanceCount',
+                'thisWeekAttendance', 'thisMonthAttendance', 'totalRecords', 'activeServices'
+            ];
+            
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                console.log(`Element ${id}:`, !!element);
+                if (element) {
+                    element.textContent = '0';
+                    console.log(`Updated ${id} to 0`);
+                } else {
+                    console.log(`Element ${id} not found`);
+                }
+            });
+        }
+        
+        // Global variable to store attendance records
+        let attendanceRecords = [];
+        
+        function displayAttendanceRecordsHTML(records) {
+            console.log('displayAttendanceRecordsHTML called with records:', records);
+            // Store records globally for action functions
+            attendanceRecords = records;
+            
+            const tableBody = document.getElementById('attendanceTableBody');
+            if (!tableBody) {
+                console.error('Attendance table body not found');
+                return;
+            }
+            console.log('Table body found:', tableBody);
+            
+            if (records.length === 0) {
+                console.log('No records, showing no data message');
+                tableBody.innerHTML = `
+                    <tr class="no-data">
+                        <td colspan="10" style="text-align: center; padding: 40px; color: #cccccc; font-style: italic;">
+                            No attendance records found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            console.log('Rendering', records.length, 'records');
+            tableBody.innerHTML = records.map(record => `
+                <tr>
+                    <td><input type="checkbox" class="form-check-input"></td>
+                    <td>${record.service_name || 'N/A'}</td>
+                    <td>${formatDateHTML(record.service_date)}</td>
+                    <td>${record.total_attendance || 0}</td>
+                    <td>${record.first_time_visitors || 0}</td>
+                    <td>${record.children_count || 0}</td>
+                    <td>${record.adults_count || 0}</td>
+                    <td>${record.seniors_count || 0}</td>
+                    <td>${record.notes || '-'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-info" onclick="viewAttendanceRecord(${record.id})" title="View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon btn-warning" onclick="editAttendanceRecord(${record.id})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-danger" onclick="deleteAttendanceRecord(${record.id})" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            console.log('Table updated with records');
+        }
+        
+        function displayAttendanceErrorHTML(message) {
+            const tableBody = document.querySelector('#attendance .members-table tbody');
+            if (tableBody) {
+                tableBody.innerHTML = `
+                    <tr class="no-data">
+                        <td colspan="10" style="text-align: center; padding: 40px; color: #dc3545; font-style: italic;">
+                            ${message}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        function formatDateHTML(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+        
+        function viewAttendanceRecord(id) {
+            console.log('View attendance record:', id);
+            // Find the record in the current data
+            const record = attendanceRecords.find(r => r.id == id);
+            if (record) {
+                alert(`Attendance Record Details:\n\nService: ${record.service_name}\nDate: ${formatDateHTML(record.service_date)}\nTotal Attendance: ${record.total_attendance}\nFirst Time Visitors: ${record.first_time_visitors}\nChildren: ${record.children_count}\nAdults: ${record.adults_count}\nSeniors: ${record.seniors_count}\nNotes: ${record.notes || 'None'}`);
+            } else {
+                alert('Record not found');
+            }
+        }
+        
+        function editAttendanceRecord(id) {
+            console.log('Edit attendance record:', id);
+            // Find the record in the current data
+            const record = attendanceRecords.find(r => r.id == id);
+            if (record) {
+                // Populate the form with existing data
+                document.getElementById('attendanceService').value = record.service_name;
+                document.getElementById('attendanceDate').value = record.service_date;
+                document.getElementById('attendanceTotal').value = record.total_attendance;
+                document.getElementById('attendanceVisitors').value = record.first_time_visitors;
+                document.getElementById('attendanceChildren').value = record.children_count;
+                document.getElementById('attendanceAdults').value = record.adults_count;
+                document.getElementById('attendanceSeniors').value = record.seniors_count;
+                document.getElementById('attendanceNotes').value = record.notes || '';
+                
+                // Show the modal
+                document.getElementById('attendanceModal').style.display = 'flex';
+                
+                // Store the record ID for updating
+                document.getElementById('attendanceModal').setAttribute('data-edit-id', id);
+                
+                // Change the modal title and button text for editing
+                const modalTitle = document.querySelector('#attendanceModal .modal-title');
+                const saveButton = document.querySelector('#attendanceModal .btn-primary');
+                if (modalTitle) modalTitle.textContent = 'Edit Attendance Record';
+                if (saveButton) saveButton.textContent = 'Update Record';
+            } else {
+                alert('Record not found');
+            }
+        }
+        
+        function deleteAttendanceRecord(id) {
+            console.log('Delete attendance record:', id);
+            if (confirm('Are you sure you want to delete this attendance record?')) {
+                // Call the API to delete the record
+                fetch(`api/attendance.php?action=delete&id=${id}`, {
+                    method: 'DELETE'
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Attendance record deleted successfully');
+                        // Reload the attendance data
+                        loadAttendanceData();
+                    } else {
+                        alert('Error deleting record: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error deleting record:', error);
+                    alert('Error deleting record');
+                });
+            }
+        }
+        
+        function resetAttendanceModal() {
+            // Clear the edit state
+            const modal = document.getElementById('attendanceModal');
+            modal.removeAttribute('data-edit-id');
+            
+            // Reset modal title and button text
+            const modalTitle = document.querySelector('#attendanceModal .modal-title');
+            const saveButton = document.querySelector('#attendanceModal .btn-primary');
+            if (modalTitle) modalTitle.textContent = 'Add New Attendance';
+            if (saveButton) saveButton.textContent = 'Save Attendance';
+            
+            // Clear form fields
+            document.getElementById('attendanceService').value = '';
+            document.getElementById('attendanceDate').value = '';
+            document.getElementById('attendanceTotal').value = '';
+            document.getElementById('attendanceVisitors').value = '';
+            document.getElementById('attendanceChildren').value = '';
+            document.getElementById('attendanceAdults').value = '';
+            document.getElementById('attendanceSeniors').value = '';
+            document.getElementById('attendanceNotes').value = '';
+        }
+        
+        async function loadEventsData() {
+            try {
+                const response = await fetch('api/events.php?action=summary');
+                const data = await response.json();
+                
+                if (data && !data.error) {
+                    // Update events cards
+                    const eventsCards = document.querySelectorAll('#events .stats-card');
+                    if (eventsCards.length >= 3) {
+                        eventsCards[0].querySelector('.stat-number').textContent = data.total_events || 0;
+                        eventsCards[1].querySelector('.stat-number').textContent = data.upcoming_events || 0;
+                        eventsCards[2].querySelector('.stat-number').textContent = data.active_events || 0;
+                    }
+                } else {
+                    showZeroEventsData();
+                }
+            } catch (error) {
+                console.log('Error loading events data:', error);
+                showZeroEventsData();
+            }
+        }
+        
+        // Show zero data functions
+        function showZeroFinancialData() {
+            const summaryCards = document.querySelectorAll('#financial .summary-card');
+            if (summaryCards.length >= 4) {
+                summaryCards[0].querySelector('.summary-value').textContent = '₵0';
+                summaryCards[1].querySelector('.summary-value').textContent = '₵0';
+                summaryCards[2].querySelector('.summary-value').textContent = '₵0';
+                summaryCards[3].querySelector('.summary-value').textContent = '₵0';
+            }
+        }
+        
+        function showZeroAttendanceData() {
+            const attendanceCards = document.querySelectorAll('#attendance .attendance-summary-card');
+            if (attendanceCards.length >= 4) {
+                attendanceCards[0].querySelector('.attendance-number').textContent = '0';
+                attendanceCards[1].querySelector('.attendance-number').textContent = '0';
+                attendanceCards[2].querySelector('.attendance-number').textContent = '0';
+                attendanceCards[3].querySelector('.attendance-number').textContent = '0';
+            }
+        }
+        
+        function showZeroEventsData() {
+            const eventsCards = document.querySelectorAll('#events .stats-card');
+            if (eventsCards.length >= 3) {
+                eventsCards[0].querySelector('.stat-number').textContent = '0';
+                eventsCards[1].querySelector('.stat-number').textContent = '0';
+                eventsCards[2].querySelector('.stat-number').textContent = '0';
+            }
+        }
+        
+        // Override the showSection function to load data
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Update page title
+            const pageTitle = document.getElementById('pageTitle');
+            if (pageTitle) {
+                pageTitle.textContent = sectionId.charAt(0).toUpperCase() + sectionId.slice(1);
+            }
+            
+            // Load data based on section
+            if (sectionId === 'financial') {
+                loadFinancialData();
+            } else if (sectionId === 'attendance') {
+                loadAttendanceData();
+            } else if (sectionId === 'events') {
+                loadEventsData();
+            } else if (sectionId === 'members') {
+                console.log('Loading members section...');
+                loadMembersData();
+            }
+        }
+        
+        // Global members data
+        let membersData = [];
+
+        // Load Members Data
+        async function loadMembersData() {
+            try {
+                console.log('Loading members data...');
+                const response = await fetch('api/members.php?action=list');
+                const data = await response.json();
+                
+                console.log('API response:', data);
+                
+                if (data.success) {
+                    membersData = data.data || [];
+                    console.log('Members data loaded:', membersData);
+                    console.log('Members count:', membersData.length);
+                    displayMembers(membersData);
+                    // Calculate summary from current data instead of using API summary
+                    const calculatedSummary = calculateMembersSummary();
+                    updateMembersSummary(calculatedSummary);
+                } else {
+                    console.error('Error loading members:', data.message);
+                    displayMembersError();
+                }
+            } catch (error) {
+                console.error('Error loading members:', error);
+                displayMembersError();
+            }
+        }
+
+        // Display Members
+        function displayMembers(members) {
+            const tbody = document.getElementById('membersTableBody');
+            if (!tbody) return;
+
+            if (members.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">No members found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = members.map(member => `
+                <tr>
+                    <td>${member.name || '-'}</td>
+                    <td><span class="status-badge ${member.status || 'active'}">${member.status || 'Active'}</span></td>
+                    <td>${member.phone || '-'}</td>
+                    <td>${member.email || '-'}</td>
+                    <td>${formatDate(member.join_date) || '-'}</td>
+                    <td class="member-actions">
+                        <button class="btn btn-sm btn-primary" onclick="viewMember(${member.id})" title="View">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-warning" onclick="editMember(${member.id})" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteMember(${member.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Display Members Error
+        function displayMembersError() {
+            const tbody = document.getElementById('membersTableBody');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">Error loading members</td></tr>';
+            }
+        }
+
+        // Update Members Summary
+        function updateMembersSummary(summary) {
+            console.log('Updating members summary with:', summary);
+            document.getElementById('totalPeople').textContent = summary.total || 0;
+            document.getElementById('activeMembers').textContent = summary.active || 0;
+            document.getElementById('visitors').textContent = summary.visitor || 0;
+            document.getElementById('prospects').textContent = summary.prospect || 0;
+        }
+
+        // Calculate summary from current members data
+        function calculateMembersSummary() {
+            const summary = {
+                total: membersData.length,
+                active: membersData.filter(m => m.status === 'active').length,
+                visitor: membersData.filter(m => m.status === 'visitor').length,
+                prospect: membersData.filter(m => m.status === 'prospect').length
+            };
+            console.log('Calculated summary from membersData:', summary);
+            return summary;
+        }
+
+        // Member View Functions
+        async function viewMember(id) {
+            console.log('View member called with ID:', id);
+            console.log('Current membersData:', membersData);
+            console.log('MembersData length:', membersData.length);
+            
+            // Find the member in the current data first
+            let member = membersData.find(m => m.id == id);
+            console.log('Found member before refresh:', member);
+            
+            // Only refresh data if member is not found
+            if (!member) {
+                console.log('Member not found in current data, refreshing...');
+                await loadMembersData();
+                await new Promise(resolve => setTimeout(resolve, 100));
+                member = membersData.find(m => m.id == id);
+                console.log('Found member after refresh:', member);
+            }
+            
+            if (member) {
+                // Populate the view modal with member data
+                document.getElementById('viewMemberName').textContent = member.name || '-';
+                document.getElementById('viewMemberPhone').textContent = member.phone || '-';
+                document.getElementById('viewMemberEmail').textContent = member.email || '-';
+                document.getElementById('viewMemberStatus').textContent = member.status || '-';
+                document.getElementById('viewMemberJoinDate').textContent = formatDate(member.join_date) || '-';
+                document.getElementById('viewMemberAddress').textContent = member.address || '-';
+                document.getElementById('viewMemberDOB').textContent = formatDate(member.date_of_birth) || '-';
+                document.getElementById('viewMemberGender').textContent = member.gender || '-';
+                document.getElementById('viewMemberEmergency').textContent = member.emergency_contact || '-';
+                document.getElementById('viewMemberNotes').textContent = member.notes || '-';
+                
+                // Show the modal
+                document.getElementById('viewMemberModal').style.display = 'flex';
+            } else {
+                console.error('Member not found with ID:', id);
+                console.error('Available member IDs:', membersData.map(m => m.id));
+                console.error('Searching for ID type:', typeof id, 'Value:', id);
+                console.error('Member IDs in data:', membersData.map(m => ({ id: m.id, type: typeof m.id })));
+                alert('Member not found. The member may have been deleted or the data is not current.');
+            }
+        }
+        
+        window.closeViewMemberModal = function() {
+            document.getElementById('viewMemberModal').style.display = 'none';
+        };
+
+        // Member Add/Edit/Delete Functions
+        window.addMember = function() {
+            console.log('Add member function called');
+            // Open the add member modal
+            document.getElementById('addMemberModal').style.display = 'flex';
+        };
+
+        window.closeAddMemberModal = function() {
+            document.getElementById('addMemberModal').style.display = 'none';
+            // Reset the form
+            document.getElementById('addMemberForm').reset();
+        };
+
+        // Edit Member Functions
+        window.editMember = async function(id) {
+            console.log('Edit member called with ID:', id);
+            
+            // Find the member in the current data first
+            let member = membersData.find(m => m.id == id);
+            console.log('Found member for editing before refresh:', member);
+            
+            // Only refresh data if member is not found
+            if (!member) {
+                console.log('Member not found in current data, refreshing...');
+                await loadMembersData();
+                await new Promise(resolve => setTimeout(resolve, 100));
+                member = membersData.find(m => m.id == id);
+                console.log('Found member for editing after refresh:', member);
+            }
+            
+            if (member) {
+                // Populate the edit form with member data
+                document.getElementById('editMemberId').value = member.id;
+                document.getElementById('editMemberName').value = member.name || '';
+                document.getElementById('editMemberPhone').value = member.phone || '';
+                document.getElementById('editMemberEmail').value = member.email || '';
+                document.getElementById('editMemberStatus').value = member.status || '';
+                document.getElementById('editMemberAddress').value = member.address || '';
+                document.getElementById('editMemberDOB').value = member.date_of_birth || '';
+                document.getElementById('editMemberGender').value = member.gender || '';
+                document.getElementById('editMemberEmergency').value = member.emergency_contact || '';
+                document.getElementById('editMemberJoinDate').value = member.join_date || '';
+                document.getElementById('editMemberNotes').value = member.notes || '';
+                
+                // Show the edit modal
+                document.getElementById('editMemberModal').style.display = 'flex';
+            } else {
+                console.error('Member not found with ID:', id);
+                console.error('Available member IDs:', membersData.map(m => m.id));
+                alert('Member not found. The member may have been deleted or the data is not current.');
+            }
+        };
+
+        window.closeEditMemberModal = function() {
+            document.getElementById('editMemberModal').style.display = 'none';
+            // Reset the form
+            document.getElementById('editMemberForm').reset();
+        };
+
+        // Handle add member form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const addMemberForm = document.getElementById('addMemberForm');
+            if (addMemberForm) {
+                addMemberForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(addMemberForm);
+                    const memberData = {
+                        name: formData.get('name'),
+                        phone: formData.get('phone'),
+                        email: formData.get('email'),
+                        status: formData.get('status'),
+                        address: formData.get('address'),
+                        date_of_birth: formData.get('date_of_birth'),
+                        gender: formData.get('gender'),
+                        emergency_contact: formData.get('emergency_contact'),
+                        join_date: formData.get('join_date') || new Date().toISOString().split('T')[0],
+                        notes: formData.get('notes')
+                    };
+
+                    try {
+                        const response = await fetch('api/members.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(memberData)
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (data.success) {
+                            alert('Member added successfully!');
+                            closeAddMemberModal();
+                            // Refresh the members data
+                            await loadMembersData();
+                        } else {
+                            alert('Error adding member: ' + data.message);
+                        }
+                    } catch (error) {
+                        console.error('Error adding member:', error);
+                        alert('Error adding member');
+                    }
+                });
+            }
+
+            // Handle edit member form submission
+            const editMemberForm = document.getElementById('editMemberForm');
+            if (editMemberForm) {
+                editMemberForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(editMemberForm);
+                    const memberData = {
+                        id: formData.get('id'),
+                        name: formData.get('name'),
+                        phone: formData.get('phone'),
+                        email: formData.get('email'),
+                        status: formData.get('status'),
+                        address: formData.get('address'),
+                        date_of_birth: formData.get('date_of_birth'),
+                        gender: formData.get('gender'),
+                        emergency_contact: formData.get('emergency_contact'),
+                        join_date: formData.get('join_date'),
+                        notes: formData.get('notes')
+                    };
+
+                    try {
+                        const response = await fetch('api/members.php', {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(memberData)
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (data.success) {
+                            alert('Member updated successfully!');
+                            closeEditMemberModal();
+                            // Refresh the members data
+                            await loadMembersData();
+                        } else {
+                            alert('Error updating member: ' + data.message);
+                        }
+                    } catch (error) {
+                        console.error('Error updating member:', error);
+                        alert('Error updating member');
+                    }
+                });
+            }
+        });
+        
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+    </script>
+
+    <!-- Add Member Modal -->
+    <div id="addMemberModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Member</h3>
+                <span class="close" onclick="closeAddMemberModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addMemberForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addMemberName">Name *</label>
+                            <input type="text" id="addMemberName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addMemberPhone">Phone *</label>
+                            <input type="tel" id="addMemberPhone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addMemberEmail">Email</label>
+                            <input type="email" id="addMemberEmail" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="addMemberStatus">Status *</label>
+                            <select id="addMemberStatus" name="status" required>
+                                <option value="">Select Status</option>
+                                <option value="active">Active</option>
+                                <option value="visitor">Visitor</option>
+                                <option value="prospect">Prospect</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addMemberAddress">Address</label>
+                            <textarea id="addMemberAddress" name="address" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addMemberDOB">Date of Birth</label>
+                            <input type="date" id="addMemberDOB" name="date_of_birth">
+                        </div>
+                        <div class="form-group">
+                            <label for="addMemberGender">Gender</label>
+                            <select id="addMemberGender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addMemberEmergency">Emergency Contact</label>
+                            <input type="text" id="addMemberEmergency" name="emergency_contact">
+                        </div>
+                        <div class="form-group">
+                            <label for="addMemberJoinDate">Join Date</label>
+                            <input type="date" id="addMemberJoinDate" name="join_date">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="addMemberNotes">Notes</label>
+                            <textarea id="addMemberNotes" name="notes" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeAddMemberModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Member</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Member Modal -->
+    <div id="editMemberModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Member</h3>
+                <span class="close" onclick="closeEditMemberModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editMemberForm">
+                    <input type="hidden" id="editMemberId" name="id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editMemberName">Name *</label>
+                            <input type="text" id="editMemberName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editMemberPhone">Phone *</label>
+                            <input type="tel" id="editMemberPhone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editMemberEmail">Email</label>
+                            <input type="email" id="editMemberEmail" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="editMemberStatus">Status *</label>
+                            <select id="editMemberStatus" name="status" required>
+                                <option value="">Select Status</option>
+                                <option value="active">Active</option>
+                                <option value="visitor">Visitor</option>
+                                <option value="prospect">Prospect</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editMemberAddress">Address</label>
+                            <textarea id="editMemberAddress" name="address" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editMemberDOB">Date of Birth</label>
+                            <input type="date" id="editMemberDOB" name="date_of_birth">
+                        </div>
+                        <div class="form-group">
+                            <label for="editMemberGender">Gender</label>
+                            <select id="editMemberGender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editMemberEmergency">Emergency Contact</label>
+                            <input type="text" id="editMemberEmergency" name="emergency_contact">
+                        </div>
+                        <div class="form-group">
+                            <label for="editMemberJoinDate">Join Date</label>
+                            <input type="date" id="editMemberJoinDate" name="join_date">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="editMemberNotes">Notes</label>
+                            <textarea id="editMemberNotes" name="notes" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeEditMemberModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Member</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Member Modal -->
+    <div id="viewMemberModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Member Details</h3>
+                <span class="close" onclick="closeViewMemberModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="member-details">
+                    <div class="member-info-grid">
+                        <div class="member-info-item">
+                            <label>Name:</label>
+                            <span id="viewMemberName">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Phone:</label>
+                            <span id="viewMemberPhone">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Email:</label>
+                            <span id="viewMemberEmail">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Status:</label>
+                            <span id="viewMemberStatus" class="status-badge">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Join Date:</label>
+                            <span id="viewMemberJoinDate">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Address:</label>
+                            <span id="viewMemberAddress">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Date of Birth:</label>
+                            <span id="viewMemberDOB">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Gender:</label>
+                            <span id="viewMemberGender">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Emergency Contact:</label>
+                            <span id="viewMemberEmergency">-</span>
+                        </div>
+                        <div class="member-info-item">
+                            <label>Notes:</label>
+                            <span id="viewMemberNotes">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
